@@ -266,9 +266,9 @@ const About = () => {
               <img
                 src="/whatsapp-icon.png"
                 alt=""
-                width="30"
-                height="30"
-                style={{ width: '30px', height: '30px', objectFit: 'contain', display: 'block' }}
+                width="24"
+                height="24"
+                style={{ width: '24px', height: '24px', objectFit: 'contain', display: 'block', borderRadius: '6px' }}
               />
             </span>
             <span>

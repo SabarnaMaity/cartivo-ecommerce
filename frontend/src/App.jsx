@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import CartivoAI from './components/CartivoAI';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
@@ -86,6 +87,7 @@ function App() {
         </Routes>
       </div>
       <Footer />
+      <CartivoAI />
     </Router>
   );
 }

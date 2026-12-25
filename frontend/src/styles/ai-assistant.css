@@ -1,0 +1,617 @@
+.cartivo-ai-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1500;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2.5px solid #f97316;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-gradient);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(234, 88, 12, 0.45);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  animation: cartivoBotFloat 3s ease-in-out infinite;
+}
+
+.cartivo-ai-launcher--avatar {
+  background: #18181b;
+}
+
+.cartivo-ai-launcher--open {
+  animation: none;
+  border-color: transparent;
+}
+
+.cartivo-ai-launcher:hover {
+  transform: translateY(-3px) scale(1.07);
+  box-shadow: 0 14px 36px rgba(234, 88, 12, 0.62);
+}
+
+.cartivo-ai-launcher-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.cartivo-ai-launcher:hover .cartivo-ai-launcher-img {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.cartivo-ai-header-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.cartivo-ai-launcher-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(249, 115, 22, 0.55);
+  pointer-events: none;
+  animation: cartivoBotRing 2.2s ease-out infinite;
+}
+
+.cartivo-ai-bot-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.24s ease;
+}
+
+.cartivo-ai-launcher:hover .cartivo-ai-bot-wrap {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.cartivo-ai-bot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cartivoBotBlink 4s ease-in-out infinite;
+}
+
+.cartivo-ai-bot-antenna {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cartivoBotAntenna 1.8s ease-in-out infinite;
+}
+
+.cartivo-ai-launcher-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid var(--bg-page);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+}
+
+.cartivo-ai-tooltip {
+  position: absolute;
+  right: 74px;
+  white-space: nowrap;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cartivo-ai-launcher:hover .cartivo-ai-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes cartivoBotFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes cartivoBotRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes cartivoBotBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.14);
+  }
+}
+
+@keyframes cartivoBotAntenna {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+
+.cartivo-ai-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 98px;
+  z-index: 1600;
+  width: 392px;
+  height: min(560px, calc(100vh - 172px));
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: cartivoAiSlideUp 0.22s ease-out both;
+}
+
+@keyframes cartivoAiSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cartivo-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--accent-gradient);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cartivo-ai-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cartivo-ai-header-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cartivo-ai-header-status {
+  font-size: 0.74rem;
+  opacity: 0.92;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cartivo-ai-header-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #86efac;
+}
+
+.cartivo-ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cartivo-ai-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.cartivo-ai-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cartivo-ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg-page);
+}
+
+.cartivo-ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 92%;
+}
+
+.cartivo-ai-msg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.cartivo-ai-msg--model {
+  align-self: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 96%;
+}
+
+.cartivo-ai-bubble {
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.cartivo-ai-msg--user .cartivo-ai-bubble {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.cartivo-ai-msg--model .cartivo-ai-bubble {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+
+.cartivo-ai-msg--error .cartivo-ai-bubble {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.cartivo-ai-bubble p {
+  margin: 0 0 6px;
+}
+
+.cartivo-ai-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.cartivo-ai-inline-code {
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 0.82rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.cartivo-ai-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cartivo-ai-tool-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cartivo-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cartivo-ai-chip {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.cartivo-ai-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Inline Product Cards */
+.cartivo-ai-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.cartivo-ai-product-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.cartivo-ai-product-img {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-surface-muted);
+}
+
+.cartivo-ai-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cartivo-ai-product-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cartivo-ai-product-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 2px 0 6px;
+}
+
+.cartivo-ai-product-price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cartivo-ai-product-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cartivo-ai-mini-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent-gradient);
+  color: #fff;
+}
+
+.cartivo-ai-mini-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cartivo-ai-mini-btn--secondary {
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+/* Inline Order Cards */
+.cartivo-ai-order-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cartivo-ai-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cartivo-ai-order-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cartivo-ai-badge {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.cartivo-ai-badge--paid {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.cartivo-ai-badge--bypass {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cartivo-ai-badge--unpaid {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.cartivo-ai-badge--delivery {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+/* Typing dots */
+.cartivo-ai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+
+.cartivo-ai-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: cartivoAiDot 1.2s infinite ease-in-out;
+}
+
+.cartivo-ai-typing span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.cartivo-ai-typing span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes cartivoAiDot {
+  0%, 80%, 100% {
+    transform: scale(0.65);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Footer Form */
+.cartivo-ai-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.cartivo-ai-input {
+  flex: 1;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.cartivo-ai-input::placeholder {
+  color: var(--text-muted);
+}
+
+.cartivo-ai-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.cartivo-ai-send {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent-gradient);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.cartivo-ai-send:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.cartivo-ai-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .cartivo-ai-launcher {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .cartivo-ai-tooltip {
+    display: none;
+  }
+
+  .cartivo-ai-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 72px;
+    width: auto;
+    height: min(74vh, 560px);
+    border-radius: 16px;
+  }
+}
