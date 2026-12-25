@@ -1,76 +1,154 @@
 <div align="center">
-  <img src="https://cdn-icons-png.flaticon.com/512/3514/3514491.png" alt="ShopNest Logo" width="80" />
-  <h1>ShopNest - Full-Stack MERN E-Commerce App</h1>
-  <p>A professionally engineered, full-stack E-commerce platform built strictly using modern standard React (CRA) on the frontend and Express/MongoDB on the backend.</p>
+  <img src="./frontend/public/cartivo-icon.svg" alt="Cartivo Logo" width="76" />
+  <h1>Cartivo</h1>
+  <p><strong>Everything You Love, Just a Click Away.</strong></p>
+  <p>A full-stack MERN e-commerce web application featuring a responsive storefront, light/dark theme system, Razorpay Test Mode checkout, Cloudinary image uploads, transactional Gmail emails, and an admin management dashboard.</p>
 </div>
 
 ---
 
-## 🛠 Tech Stack Details
+## Features
 
-- **Frontend:** Pure React.js (`react-scripts`), Redux Toolkit (for Cart state management), AuthContext API (for JWT user sessions).
-- **Backend:** Node.js, Express.js architecture mapped with middleware-based routing.
-- **Database:** MongoDB (via Mongoose schemas).
-- **Features:** Unified Admin Dashboard, Direct Cloudinary Content Maps, Personal User Profiles matching mapped Order Histories.
-- **Payments:** Razorpay fully implemented (utilize your test metrics or placeholder).
-- **Cloud Storage:** Cloudinary integration for Product image uploading securely via Multer.
+### Storefront & Buyer Experience
+- **Modern Responsive UI:** Custom Cartivo vector branding, mobile navigation drawer, and **Light / Dark Mode** toggle persisted in `localStorage` (respects system preference with anti-flash loading).
+- **Product Browsing & Search:** Featured homepage showcase, full catalog with real-time name search, and detailed product pages with stock status.
+- **Shopping Cart:** Redux Toolkit cart state synced to `localStorage` with quantity updates and item removal.
+- **Authentication:** JWT-based registration and login with `bcryptjs` password hashing.
+- **Razorpay Checkout (Test Mode):** Server-side Razorpay order creation (rounded integer paise), public key delivery, HMAC-SHA256 verification using `crypto.timingSafeEqual`, `payment.failed` handling, and clear Order Success summary showing Order ID and Payment ID.
+- **Order History:** Profile page displaying separate **Payment Status** (`Paid (Razorpay)` / `Test Bypass` / `Unpaid`) and **Delivery Status** (`Pending` / `Shipped` / `Delivered`) badges.
+- **Custom Notifications:** Theme-aware toast notification system across auth, cart, checkout, and admin actions.
+- **Transactional Emails (Nodemailer):** Styled Cartivo HTML emails with safe HTML escaping for Welcome OTP (demo), Order Confirmation (`₹` INR), and Order Status updates (`Shipped` / `Delivered`).
+
+### Admin Dashboard (`/admin`)
+- **Analytics Overview:** Total Orders, Total Products, Total Users, and Total Revenue metrics.
+- **Product Management:** Create, edit, and delete products with **Multer + Cloudinary** image uploads.
+- **Order Management:** View platform orders and update delivery statuses (triggers status update emails to buyers).
+- **Users Directory:** Read-only listing of registered users and roles.
+
+### Developer About Page (`/about`)
+- Profile and services page featuring **Sabarna Maity** with direct contact links (Email, LinkedIn, Phone, WhatsApp, Portfolio, GitHub).
 
 ---
 
-## 🚀 Quick Start / Local Development Guide
+## Tech Stack
 
-The workspace is configured beautifully using a monorepo-friendly setup with `concurrently`, enabling you to start everything from the very root folder.
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18 (CRA), React Router v6, Redux Toolkit, React Context API, Custom CSS Design System (CSS Variables) |
+| **Backend** | Node.js, Express 5, REST API, Multer, JWT, `bcryptjs` |
+| **Database** | MongoDB Atlas / Local MongoDB with Mongoose 9 |
+| **Services** | Razorpay (Test Mode), Cloudinary, Nodemailer (Gmail SMTP) |
 
-### 1️⃣ Dependencies & Environments
-Make sure you have MongoDB running locally, or map it to a remote database string.
+---
 
-Inside the `backend/` folder, ensure your `.env` looks like this:
+## Project Structure
+
+```text
+cartivo-ecommerce/
+├── backend/
+│   ├── config/          # MongoDB & Cloudinary configuration
+│   ├── controllers/     # Auth, Products, Orders, Payments, Analytics
+│   ├── middleware/      # JWT protect & Admin role middleware
+│   ├── models/          # User, Product, Order, Review schemas
+│   ├── routes/          # Express route definitions (/api/*)
+│   ├── utils/           # Nodemailer Cartivo HTML email helper
+│   ├── seed.js          # Database seed script (1 admin + 4 products)
+│   └── server.js        # Express entry point & production SPA fallback
+├── frontend/
+│   ├── public/          # Cartivo SVG logo/favicon, index.html, assets
+│   └── src/
+│       ├── admin/       # Admin dashboard, products, orders, users views
+│       ├── components/  # Navbar, Footer, CartivoLogo, ProductCard
+│       ├── context/     # AuthContext, ThemeContext, ToastContext
+│       ├── pages/       # Home, Shop, ProductDetail, Cart, Checkout, Profile, About, Policies
+│       ├── redux/       # Redux store & cartSlice
+│       └── styles/      # Light/Dark CSS variables & responsive stylesheets
+└── project-documentation/ # Detailed architecture, API, DB & workflow docs
+```
+
+---
+
+## Roles & API Endpoints
+
+**Database Roles:** `user` (Buyer, default) and `admin` (Store Administrator), plus unauthenticated Guest browsing.
+
+| Group | Endpoints |
+| :--- | :--- |
+| **Auth** | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/users` *(admin)* |
+| **Products** | `GET /api/products`, `GET /api/products/:id`, `POST /api/products` *(admin)*, `PUT /api/products/:id` *(admin)*, `DELETE /api/products/:id` *(admin)* |
+| **Orders** | `POST /api/orders` *(auth)*, `GET /api/orders/myorders` *(auth)*, `GET /api/orders` *(admin)*, `PUT /api/orders/:id/status` *(admin)* |
+| **Payments** | `POST /api/payment/order` *(auth)*, `POST /api/payment/verify` *(auth)* |
+| **Analytics** | `GET /api/analytics` *(admin)* |
+
+---
+
+## Local Setup Guide
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/SabarnaMaity/cartivo-ecommerce.git
+cd cartivo-ecommerce
+```
+
+### 2. Configure Backend Environment Variables
+Copy `backend/.env.example` to `backend/.env` and fill in your credentials:
+
 ```env
 PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_random_jwt_secret
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+RAZORPAY_KEY_ID=your_razorpay_test_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_test_key_secret
+GMAIL_USER=your_gmail_address
+GMAIL_PASS=your_gmail_app_password
+FRONTEND_URL=http://localhost:3000
 NODE_ENV=development
-MONGO_URI=mongodb://127.0.0.1:27017/shopnest
-JWT_SECRET=super_secret_key
-RAZORPAY_KEY_ID=your_key_id
-RAZORPAY_KEY_SECRET=your_key_secret
 ```
 
-From the **root folder** `shopnest/`, trigger a full install across environments:
+> Never commit `backend/.env` to version control. For Gmail, use a 16-character **Google App Password** (with 2-Step Verification enabled).
+
+### 3. Install Dependencies
 ```bash
-npm run build
+npm run install-all
 ```
+*(Or run `npm install` inside root, `backend/`, and `frontend/` separately. On Windows PowerShell if script execution is restricted, use `npm.cmd`.)*
 
-### 2️⃣ Populate the Database (Seeding)
-Test the platform rapidly featuring beautiful dummy products (Unsplash) and automatic `Admin` role provisioning:
+### 4. Seed Sample Data (Optional)
 ```bash
 npm run seed
 ```
-> **Seed Admin Access:** Email: `admin@shopnest.com` | Password: `password123`
+This seeds 4 sample products and a demo admin account (defined in `backend/seed.js`).
 
-### 3️⃣ Run Servers Start
-Run this single command at the root to bind the Backend (Port 5000) and Frontend (Port 3000) natively:
+### 5. Run Development Servers
 ```bash
 npm run dev
 ```
+- **Frontend:** `http://localhost:3000`
+- **Backend API:** `http://localhost:5000`
+
+*(Alternatively, run `npm run dev` in `backend/` and `npm start` in `frontend/` in two separate terminals.)*
 
 ---
 
-## ☁️ 1-Click Deployment (Render Free-Tier Optimized)
+## Deployment (Render Single-Service)
 
-The server codebase features a seamless fallback mechanic leveraging Node `process.env.NODE_ENV === "production"`. When deployed to Render as a singular instance, the Express backend hosts and correctly resolves static routes to `/frontend/build` rendering the whole platform completely free on 1 Node server.
+The backend serves the built React app when `NODE_ENV=production`:
+- **Build Command:** `npm run install-all && npm run build`
+- **Start Command:** `npm start`
+- **Environment Variables:** Add all variables from `backend/.env.example` in the Render dashboard with `NODE_ENV=production` and `FRONTEND_URL` set to your deployed URL.
 
-1. Publish this repo onto **GitHub**.
-2. Go to [Render Dashboard](https://dashboard.render.com).
-3. Connect Repo -> Create a **Web Service**.
-4. Configure Build Command:
-   `npm run render-build` 
-   *(This cleanly installs API + UI node_modules then generates `react-scripts build`)*
-5. Configure Start Command:
-   `npm start`
-6. Open **Advanced > Environment Variables** and map your `.env` fields heavily defining `NODE_ENV = production`.
-7. Hit **Deploy**. The robust path resolving inside `/backend/server.js` hosts it fluidly!
+> **Note:** Cartivo is a demonstration/portfolio project using Razorpay Test Mode. Before accepting real production payments, add server-side price/stock validation, remove Student Bypass Mode, configure Razorpay webhooks, and enforce upload limits/cleanup.
 
 ---
 
-## 📄 Postman Documentations
-This repository includes a fully-scaffolded API testing toolkit: **`ShopNest_Postman_Collection.json`**. 
-Simply Import this file directly into the local Postman IDE. It features variables like `{{token}}` properly mapped to effortlessly check protected admin/user/order payloads. Happy coding!
+## Developer
+
+**Sabarna Maity** — Full Stack Developer & Game Developer  
+Kolkata, West Bengal, India
+
+- Portfolio: [sabarnamaity.vercel.app](https://sabarnamaity.vercel.app/)
+- LinkedIn: [linkedin.com/in/sabarna-maity-0a1031241](https://www.linkedin.com/in/sabarna-maity-0a1031241/)
+- GitHub: [github.com/SabarnaMaity](https://github.com/SabarnaMaity)
