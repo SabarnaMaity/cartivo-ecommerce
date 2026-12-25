@@ -1,0 +1,54 @@
+import React, { useState, useContext } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import CartivoLogo from '../components/CartivoLogo';
+import '../styles/auth.css';
+
+const Login = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const { login } = useContext(AuthContext);
+  const toast = useToast();
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        login(data);
+        toast.success(`Welcome back, ${data.name}!`, { title: 'Signed In' });
+        navigate('/');
+      } else {
+        toast.error(data.message || 'Invalid email or password', { title: 'Login Failed' });
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('Unable to reach server. Please check that the backend is running.', { title: 'Connection Error' });
+    }
+  };
+
+  return (
+    <div className="auth-container">
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-brand-header">
+          <CartivoLogo size={42} textSize="1.6rem" />
+        </div>
+        <h2>Welcome Back</h2>
+        <p className="auth-subtitle">Sign in to continue to Cartivo</p>
+        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <button type="submit" className="btn">Login</button>
+        <p className="auth-footer-text">Don't have an account? <Link to="/register">Register</Link></p>
+      </form>
+    </div>
+  );
+};
+
+export default Login;
