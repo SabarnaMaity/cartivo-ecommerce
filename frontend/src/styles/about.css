@@ -314,8 +314,7 @@
 }
 
 .contact-icon--whatsapp {
-  background: var(--success-soft);
-  color: var(--success);
+  background: transparent;
 }
 
 .contact-label {
