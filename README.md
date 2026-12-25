@@ -142,6 +142,7 @@ The backend serves the built React app when `NODE_ENV=production`:
 
 > **Note:** Cartivo is a demonstration/portfolio project using Razorpay Test Mode. Before accepting real production payments, add server-side price/stock validation, remove Student Bypass Mode, configure Razorpay webhooks, and enforce upload limits/cleanup.
 
+
 ---
 
 ## Developer
